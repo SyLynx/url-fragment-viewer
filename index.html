@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>URL fragment viewer</title>
+</head>
+<body>
+<h1>URL fragment viewer</h1>
+<p>Page origin: <code class="notranslate" translate="no" id="origin"></code></p>
+<p>Parameters found in the fragment (name, value length):</p>
+<pre class="notranslate" translate="no" id="keys"></pre>
+<p>Full fragment:</p>
+<textarea class="notranslate" translate="no" id="fragment" rows="10" cols="110" readonly></textarea>
+<script>
+(function () {
+  var params = new URLSearchParams(location.hash.slice(1));
+  var lines = [];
+  params.forEach(function (value, name) { lines.push(name + ' (' + value.length + ' chars)'); });
+  document.getElementById('origin').textContent = location.origin;
+  document.getElementById('keys').textContent = lines.length ? lines.join('\n') : '(none)';
+  document.getElementById('fragment').value = location.hash || '(empty)';
+})();
+</script>
+</body>
+</html>
